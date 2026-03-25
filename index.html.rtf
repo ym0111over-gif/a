@@ -1,0 +1,196 @@
+{\rtf1\ansi\ansicpg932\cocoartf2761
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\fswiss\fcharset0 Helvetica;}
+{\colortbl;\red255\green255\blue255;}
+{\*\expandedcolortbl;;}
+\paperw11900\paperh16840\margl1440\margr1440\vieww12900\viewh15140\viewkind0
+\pard\tx720\tx1440\tx2160\tx2880\tx3600\tx4320\tx5040\tx5760\tx6480\tx7200\tx7920\tx8640\pardirnatural\partightenfactor0
+
+\f0\fs24 \cf0 <!DOCTYPE html>\
+<html lang="ja">\
+<head>\
+    <meta charset="UTF-8">\
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">\
+    <title>FX\uc0\u12522 \u12473 \u12463 \u31649 \u29702 \u12367 \u12435  Pro</title>\
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>\
+    <style>\
+        :root \{\
+            --primary: #007AFF; --success: #34C759; --danger: #FF3B30;\
+            --bg: #F2F2F7; --card: #FFFFFF; --text: #1C1C1E;\
+        \}\
+        body \{ font-family: -apple-system, sans-serif; background: var(--bg); margin: 0; padding: 15px; color: var(--text); \}\
+        .card \{ background: var(--card); border-radius: 20px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.08); max-width: 480px; margin: 0 auto; position: relative; \}\
+        h1 \{ font-size: 1.3rem; text-align: center; margin: 0 0 20px; color: var(--primary); \}\
+        \
+        .section-label \{ font-weight: bold; font-size: 0.85rem; margin-bottom: 8px; color: #666; display: block; \}\
+        input \{ width: 100%; padding: 12px; border: 1.5px solid #E5E5EA; border-radius: 10px; font-size: 1.1rem; box-sizing: border-box; margin-bottom: 15px; outline: none; \}\
+        input:focus \{ border-color: var(--primary); \}\
+\
+        /* \uc0\u12524 \u12496 \u12524 \u12483 \u12472 \u36984 \u25246 \u12508 \u12479 \u12531  */\
+        .lev-grid \{ display: flex; gap: 5px; background: #E5E5EA; padding: 4px; border-radius: 12px; margin-bottom: 20px; \}\
+        .lev-btn \{ flex: 1; border: none; background: none; padding: 10px 0; font-size: 0.9rem; font-weight: bold; cursor: pointer; border-radius: 9px; transition: 0.2s; \}\
+        .lev-btn.active \{ background: white; box-shadow: 0 2px 5px rgba(0,0,0,0.1); color: var(--primary); \}\
+\
+        /* \uc0\u32080 \u26524 \u34920 \u31034 \u12456 \u12522 \u12450  */\
+        .res-container \{ background: #F9F9F9; border-radius: 15px; padding: 15px; border: 1px solid #EEE; \}\
+        .main-res \{ text-align: center; border-bottom: 1px solid #EEE; padding-bottom: 15px; margin-bottom: 15px; \}\
+        .units-val \{ font-size: 2.4rem; font-weight: 800; color: var(--primary); display: block; line-height: 1; \}\
+        .units-unit \{ font-size: 0.9rem; color: #666; \}\
+\
+        .grid-2col \{ display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 15px; \}\
+        .res-item \{ background: white; padding: 12px; border-radius: 10px; text-align: center; border: 1px solid #F0F0F0; \}\
+        .val \{ display: block; font-size: 1.1rem; font-weight: bold; \}\
+        \
+        .advice-box \{ font-size: 0.8rem; background: #FFF9E6; padding: 10px; border-radius: 8px; color: #856404; margin-bottom: 15px; border-left: 4px solid #FFCC00; \}\
+        \
+        .save-btn \{ width: 100%; padding: 14px; background: var(--success); color: white; border: none; border-radius: 12px; font-size: 1rem; font-weight: bold; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: 0 4px 10px rgba(52, 199, 89, 0.3); \}\
+        .save-btn:active \{ transform: scale(0.98); opacity: 0.9; \}\
+        \
+        #timestamp \{ font-size: 0.7rem; color: #CCC; text-align: center; margin-top: 10px; \}\
+    </style>\
+</head>\
+<body>\
+\
+<div class="card" id="capture-area">\
+    <h1>FX\uc0\u36039 \u37329 \u31649 \u29702 \u12471 \u12511 \u12517 \u12524 \u12540 \u12479 \u12540 </h1>\
+    \
+    <label class="section-label">\uc0\u25163 \u20803 \u36039 \u37329  (\u20870 )</label>\
+    <input type="number" id="capital" value="100000" inputmode="numeric" oninput="calculate()">\
+\
+    <label class="section-label">\uc0\u12524 \u12496 \u12524 \u12483 \u12472 \u36984 \u25246 </label>\
+    <div class="lev-grid">\
+        <button class="lev-btn" onclick="setLev(1, this)">1\uc0\u20493 </button>\
+        <button class="lev-btn" onclick="setLev(3, this)">3\uc0\u20493 </button>\
+        <button class="lev-btn" onclick="setLev(5, this)">5\uc0\u20493 </button>\
+        <button class="lev-btn active" onclick="setLev(10, this)">10\uc0\u20493 </button>\
+        <button class="lev-btn" onclick="setLev(25, this)">25\uc0\u20493 </button>\
+    </div>\
+\
+    <label class="section-label">\uc0\u12489 \u12523 \u20870 \u12524 \u12540 \u12488  (USD/JPY)</label>\
+    <input type="number" id="rate" step="0.01" value="150.00" inputmode="decimal" oninput="calculate()">\
+\
+    <div class="res-container">\
+        <div class="main-res">\
+            <span class="section-label">\uc0\u25512 \u22888 \u27880 \u25991 \u25968 </span>\
+            <span class="units-val" id="res-units">0</span>\
+            <span class="units-unit">\uc0\u36890 \u36008 \u65288 Units\u65289 </span>\
+        </div>\
+\
+        <div class="grid-2col">\
+            <div class="res-item">\
+                <span class="section-label">1,000\uc0\u21336 \u20301 \u21475 \u24231 </span>\
+                <span class="val" id="res-lot-1k" style="color:var(--primary)">0.0 lot</span>\
+            </div>\
+            <div class="res-item">\
+                <span class="section-label">1\uc0\u19975 \u21336 \u20301 \u21475 \u24231 </span>\
+                <span class="val" id="res-lot-10k">0.00 lot</span>\
+            </div>\
+        </div>\
+\
+        <div class="grid-2col">\
+            <div class="res-item">\
+                <span class="section-label">\uc0\u25613 \u20999 \u12426  (\u36039 \u37329 2%)</span>\
+                <span class="val" id="res-sl" style="color:var(--danger)">0.0 pips</span>\
+                <small id="res-risk-jpy" style="font-size:0.7rem; color:#999;">(0\uc0\u20870 )</small>\
+            </div>\
+            <div class="res-item">\
+                <span class="section-label">\uc0\u21033 \u30906  (\u25613 \u23567 \u21033 \u22823 )</span>\
+                <span class="val" id="res-tp" style="color:var(--success)">0.0 pips</span>\
+                <small style="font-size:0.7rem; color:#999;">(\uc0\u12522 \u12473 \u12463 \u27604  1:2)</small>\
+            </div>\
+        </div>\
+\
+        <div class="advice-box" id="advice">\
+            \uc0\u12524 \u12496 \u12524 \u12483 \u12472 10\u20493 \u65306 \u27604 \u36611 \u30340 \u23433 \u23450 \u12375 \u12383 \u35373 \u23450 \u12391 \u12377 \u12290 \
+        </div>\
+    </div>\
+    \
+    <div id="timestamp"></div>\
+    \
+    <button class="save-btn" id="save-btn" onclick="saveImage()">\
+        <span>\uc0\u55357 \u56568 </span> \u35336 \u31639 \u32080 \u26524 \u12434 \u30011 \u20687 \u12391 \u20445 \u23384 \
+    </button>\
+</div>\
+\
+<script>\
+    let leverage = 10;\
+\
+    // \uc0\u28858 \u26367 \u12524 \u12540 \u12488 \u12434 \u22806 \u37096 API\u12363 \u12425 \u21462 \u24471 \u65288 \u12487 \u12514 \u29992 \u12395 \u28961 \u26009 API\u12434 \u20351 \u29992 \u65289 \
+    async function fetchRate() \{\
+        try \{\
+            const res = await fetch('https://open.er-api.com/v6/latest/USD');\
+            const data = await res.json();\
+            const jpyRate = data.rates.JPY;\
+            document.getElementById('rate').value = jpyRate.toFixed(2);\
+            calculate();\
+        \} catch (e) \{\
+            console.log("\uc0\u12524 \u12540 \u12488 \u33258 \u21205 \u21462 \u24471 \u12395 \u22833 \u25943 \u12375 \u12414 \u12375 \u12383 \u12290 \u25163 \u20837 \u21147 \u12375 \u12390 \u12367 \u12384 \u12373 \u12356 \u12290 ");\
+        \}\
+    \}\
+\
+    function setLev(val, btn) \{\
+        leverage = val;\
+        document.querySelectorAll('.lev-btn').forEach(b => b.classList.remove('active'));\
+        btn.classList.add('active');\
+        \
+        // \uc0\u12450 \u12489 \u12496 \u12452 \u12473 \u26356 \u26032 \
+        const advice = document.getElementById('advice');\
+        if(val <= 3) advice.innerText = "\uc0\u36229 \u20302 \u12524 \u12496 \u12524 \u12483 \u12472 \u65306 \u38263 \u26399 \u20445 \u26377 \u21521 \u12365 \u12398 \u23433 \u20840 \u35373 \u23450 \u12391 \u12377 \u12290 ";\
+        else if(val <= 10) advice.innerText = "\uc0\u20013 \u12524 \u12496 \u12524 \u12483 \u12472 \u65306 \u12487 \u12452 \u12488 \u12524 \u12540 \u12489 \u12395 \u36969 \u12375 \u12383 \u27161 \u28310 \u35373 \u23450 \u12391 \u12377 \u12290 ";\
+        else advice.innerText = "\uc0\u39640 \u12524 \u12496 \u12524 \u12483 \u12472 \u65306 \u23567 \u12373 \u12394 \u20516 \u21205 \u12365 \u12391 \u25613 \u20999 \u12426 \u12395 \u12394 \u12426 \u12414 \u12377 \u12290 \u27880 \u24847 \u65281 ";\
+        \
+        calculate();\
+    \}\
+\
+    function calculate() \{\
+        const cap = parseFloat(document.getElementById('capital').value) || 0;\
+        const rate = parseFloat(document.getElementById('rate').value) || 0;\
+        const ts = document.getElementById('timestamp');\
+        ts.innerText = "\uc0\u35336 \u31639 \u26085 \u26178 : " + new Date().toLocaleString();\
+\
+        if (cap <= 0 || rate <= 0) return;\
+\
+        // 1. \uc0\u27880 \u25991 \u36890 \u36008 \u25968 \
+        const units = Math.floor((cap * leverage) / rate);\
+        \
+        // 2. \uc0\u12525 \u12483 \u12488 \u25968 \
+        const lot1k = (units / 1000).toFixed(1);\
+        const lot10k = (units / 10000).toFixed(2);\
+\
+        // 3. 2%\uc0\u12522 \u12473 \u12463 \u38989 \
+        const riskJpy = cap * 0.02;\
+        \
+        // 4. pips (1pip = 0.01\uc0\u20870 )\
+        const slPips = units > 0 ? (riskJpy / units) * 100 : 0;\
+        const tpPips = slPips * 2;\
+\
+        // \uc0\u34920 \u31034 \
+        document.getElementById('res-units').innerText = units.toLocaleString();\
+        document.getElementById('res-lot-1k').innerText = lot1k + " lot";\
+        document.getElementById('res-lot-10k').innerText = lot10k + " lot";\
+        document.getElementById('res-sl').innerText = slPips.toFixed(1) + " pips";\
+        document.getElementById('res-tp').innerText = tpPips.toFixed(1) + " pips";\
+        document.getElementById('res-risk-jpy').innerText = `($\{riskJpy.toLocaleString()\}\uc0\u20870 )`;\
+    \}\
+\
+    function saveImage() \{\
+        const btn = document.getElementById('save-btn');\
+        btn.style.visibility = 'hidden'; // \uc0\u12508 \u12479 \u12531 \u12434 \u38560 \u12377 \
+\
+        html2canvas(document.querySelector("#capture-area"), \{\
+            scale: 2,\
+            backgroundColor: "#F2F2F7"\
+        \}).then(canvas => \{\
+            const link = document.createElement('a');\
+            link.download = `FX\uc0\u12488 \u12524 \u12540 \u12489 \u12513 \u12514 _$\{new Date().getTime()\}.png`;\
+            link.href = canvas.toDataURL();\
+            link.click();\
+            btn.style.visibility = 'visible';\
+        \});\
+    \}\
+\
+    // \uc0\u21021 \u22238 \u23455 \u34892 \
+    fetchRate();\
+</script>\
+\
+</body>\
+</html>}
